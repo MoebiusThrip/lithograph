@@ -195,6 +195,44 @@ class Core(list):
 
         return details
 
+    def _break(self, date, slash=False, hyphen=False):
+        """Break a date into its elements.
+
+        Arguments:
+            date: str, by default in YYYYmMMDD format
+            slash: boolean, create folder string?
+            hyphen: boolean, use hyphens?
+
+        Returns:
+            (int, int, int) tuple, the elements
+        """
+
+        # deconstruct date
+        year = date[:4]
+        month = date[5:7]
+        day = date[7:9]
+
+        # if making a folder path
+        if slash:
+
+            # split
+            elements = date.split('/')
+            year, month, day = elements
+
+        # if making a hyphenate
+        if hyphen:
+
+            # split
+            elements = date.split('-')
+            year, month, day = elements
+
+        # convert to integers
+        year = int(year)
+        month = int(month)
+        day = int(day)
+
+        return year, month, day
+
     def _chop(self, length, number=0, size=None):
         """Get the sets of indices that chop a list into chunks.
 
@@ -292,6 +330,40 @@ class Core(list):
             shutil.copy(path, pathii)
 
         return None
+
+    def _date(self, year, month, day, slash=False, hyphen=False):
+        """Create a date string from elements.
+
+        Arguments:
+            year: int, the year
+            month: int, the month
+            day: int, the day
+            slash: boolean, create folder string?
+            hyphen: boolean, use hyphens?
+
+        Returns:
+            str, the date
+        """
+
+        # create string elements
+        elements = (str(int(year)), self._pad(int(month)), self._pad(int(day)))
+
+        # construct date
+        date = '{}m{}{}'.format(*elements)
+
+        # if making a folder path
+        if slash:
+
+            # construct with slashes
+            date = '/'.join(elements)
+
+        # if making a hyphenate
+        if hyphen:
+
+            # construct date
+            date = '-'.join(elements)
+
+        return date
 
     def _dispense(self, information, destination):
         """Load in a yaml file.
